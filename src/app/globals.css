@@ -127,9 +127,7 @@ body.light-theme::before {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.8px;
-  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
 }
 
 .logo-area h1 span {
@@ -137,8 +135,274 @@ body.light-theme::before {
   font-size: 16px;
   opacity: 0.8;
   margin-left: 2px;
-  -webkit-text-fill-color: var(--accent-primary);
+  color: var(--text-primary);
 }
+
+/* ==========================================================================
+   Platform Tabs styling for Sidebar Post Content
+   ========================================================================== */
+.platform-tabs-nav {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-builder);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+  gap: 4px;
+}
+
+body.light-theme .platform-tabs-nav {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.platform-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  padding: 10px 4px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.platform-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.light-theme .platform-tab-btn:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.platform-tab-btn.active {
+  background: var(--bg-card-builder);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-builder);
+}
+
+body.light-theme .platform-tab-btn.active {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Tab indicator dot styling */
+.tab-indicator-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.tab-indicator-dot.warning {
+  background-color: var(--danger);
+}
+
+.tab-indicator-dot.active-clamp {
+  background-color: var(--accent-primary);
+}
+
+/* Profile Header Switcher & Plus Controls */
+.profile-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.profile-section-header h3 {
+  margin-bottom: 0 !important;
+}
+
+.profile-switcher-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Stack of Profiles Switcher */
+.profiles-avatar-stack {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-stack-item {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-builder);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s, box-shadow 0.2s;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg-card-builder);
+}
+
+.profile-stack-item:hover {
+  transform: scale(1.1);
+  border-color: var(--accent-primary);
+}
+
+.profile-stack-item.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: scale(1.05);
+}
+
+.profile-stack-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.profile-add-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-builder);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+}
+
+body.light-theme .profile-add-btn {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.profile-add-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(59, 130, 246, 0.05);
+  transform: scale(1.08);
+}
+
+/* Modal Overlay & Dialog Styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: #121824;
+  border: 1px solid var(--border-builder);
+  border-radius: 20px;
+  width: 480px;
+  max-width: 92vw;
+  padding: 24px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+body.light-theme .modal-content {
+  background: #ffffff;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-builder);
+  padding-bottom: 12px;
+}
+
+.modal-header h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+body.light-theme .modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border-builder);
+  padding-top: 16px;
+}
+
+.modal-save-btn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.modal-save-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 
 .subtitle {
   font-size: 12px;

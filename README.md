@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Social Preview Pro
 
-## Getting Started
+Social Preview Pro is a high-fidelity, real-time social media post previewer built with Next.js, React, and Tailwind CSS. It allows content creators and developers to draft posts and preview exactly how they will appear across major platforms (Instagram, Twitter/X, LinkedIn, and Facebook) simultaneously.
 
-First, run the development server:
+## Features
+- **Platform-Specific Inputs**: Separate text input areas for each social media description.
+- **Dynamic Clamping Controls**: Customize and toggle character-based text clamping (truncation) for each platform, with interactive "see more" and "see less" states in the previews.
+- **Interactive Previews**: View realistic layouts, themes, and dynamic image grids/carousels for each platform.
+- **Persistent History**: Save draft posts with customized layouts and engagement statistics using IndexedDB.
+- **Responsive Layout**: Modern, fluid, dark/light theme builder interface.
+
+## Codebase Architecture & File Structure
+
+The project has been refactored into a highly modular, component-based structure to ensure scalability, ease of testing, and maintainability:
+
+```
+src/
+├── app/
+│   ├── layout.js              # Root Layout, font setups, and metadata configuration
+│   ├── globals.css            # Custom CSS tokens, resets, utility classes, and layout theme files
+│   └── page.js                # Core page container holding application state
+├── components/
+│   ├── ui/                    # Reusable base interactive components
+│   │   ├── Toggle.js          # Custom checkbox toggle
+│   │   └── NumberInput.js     # Clean numeric input element
+│   ├── controls/              # Sidebar input control forms
+│   │   ├── Sidebar.js         # Container for all sidebar configuration controls
+│   │   ├── Presets.js         # Pre-configured social template presets
+│   │   ├── ProfileInfo.js     # User profile avatar, name, and headline handles
+│   │   ├── PlatformInputs.js  # Platform-specific text fields & clamping limits
+│   │   ├── EngagementStats.js # Likes, reposts, comments, views metrics
+│   │   └── SavedHistory.js    # IndexedDB history drawer management
+│   └── previews/              # High-fidelity mockups of social cards
+│       ├── PreviewsGrid.js    # Multi-card workspace feed layout
+│       ├── InstagramPreview.js# Instagram post carousel preview
+│       ├── TwitterPreview.js  # Twitter / X thread card preview
+│       ├── LinkedInPreview.js # LinkedIn update card preview
+│       └── FacebookPreview.js # Facebook post card preview
+```
+
+## Running Locally
+
+To run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to view the application.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Developer Guidelines
+- Build commands (`npm run build`) should not be executed without explicit user permission.
+- Emojis are strictly banned in all files, pages, and components.
